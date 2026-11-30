@@ -1,0 +1,16 @@
+import math
+
+def poisson_pmf_cdf(lam: float, k: int) -> dict:
+    """
+    Returns a dictionary with pmf and cdf.
+    """
+    # Write code here
+    p = math.exp(-lam)
+    cdf = p
+
+    for i in range(1, k + 1):
+        p*= lam / i
+        cdf += p
+
+    return {"pmf": float(p), "cdf": float(cdf)}
+    pass
